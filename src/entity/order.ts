@@ -23,4 +23,8 @@ export default class Order {
       throw new Error("Items are required");
     }
   }
+
+  total(): number {
+    return this._items.reduce((total, item) => total + item._price, 0);
+  }
 }
