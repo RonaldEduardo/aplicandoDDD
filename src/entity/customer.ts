@@ -1,7 +1,9 @@
+import { Address } from "./address";
+
 export class Customer {
   _id: string;
   _name: string;
-  _address: string = "";
+  _address!: Address;
   _active: boolean = true;
 
   constructor(id: string, name: string) {
@@ -28,7 +30,7 @@ export class Customer {
   }
 
   activate(): void {
-    if (this._address.length === 0) {
+    if (this._address) {
       throw new Error("Address is required to activate a customer");
     }
     this._active = true;
@@ -36,5 +38,9 @@ export class Customer {
 
   deactivate(): void {
     this._active = false;
+  }
+
+  set address(address: Address) {
+    this._address = address;
   }
 }
