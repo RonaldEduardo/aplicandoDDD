@@ -25,12 +25,16 @@ export class Customer {
     return this._name;
   }
 
+  isActive(): boolean {
+    return this._active;
+  }
+
   changeName(name: string): void {
     this._name = name;
   }
 
   activate(): void {
-    if (this._address) {
+    if (!this._address) {
       throw new Error("Address is required to activate a customer");
     }
     this._active = true;
@@ -40,7 +44,7 @@ export class Customer {
     this._active = false;
   }
 
-  set address(address: Address) {
+  set Address(address: Address) {
     this._address = address;
   }
 }
